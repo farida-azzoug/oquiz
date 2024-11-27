@@ -1,0 +1,28 @@
+{
+  "name": "s10-oquiz-benjamindev34",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "nodemon index.js",
+    "db:create": "psql -U oquiz_sigyn -f ./data/create_tables.sql",
+    "db:seed": "psql -U oquiz_sigyn -f ./data/populate.sql",
+    "db:reset": "npm run db:create && npm run db:seed"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
