@@ -1,0 +1,72 @@
+# Déploiement du projet oquiz
+
+Ce guide explique comment préparer et déployer l’application oquiz en production.
+
+## Prérequis
+
+- Node.js installé sur le serveur
+- PostgreSQL installé et configuré
+- Accès à un terminal avec `psql`
+
+## Installation
+
+1. **Cloner le projet**
+
+   ```bash
+   git clone <url-du-repo>
+   cd S10E03-oquiz-exo-farida-azzoug
+   ```
+
+2. **Installer les dépendances**
+
+   ```bash
+   npm install
+   ```
+
+## Configuration
+
+1. **Créer le fichier `.env`**
+   - Exemple de contenu :
+
+     ```env
+     DB_USER=farida
+     DB_PASSWORD=noemyre
+     DB_HOST=localhost
+     DB_PORT=5432
+     DB_DATABASE=oquiz
+     ```
+
+2. **Créer la base de données**
+   - Exécuter les scripts SQL :
+
+     ```bash
+     psql -U <farida> -d <base> -f data/schema.sql
+     psql -U <farida> -d <base> -f data/seed.sql
+     ```
+
+## Lancement de l’application
+
+1. **Démarrer le serveur**
+
+   ```bash
+   node index.js
+   ```
+
+2. **(Optionnel) Utiliser PM2 pour la production**
+
+   ```bash
+   npm install -g pm2
+   pm2 start index.js
+   ```
+
+## Accès à l’application
+
+- Ouvrir le navigateur sur : `http://<adresse-du-serveur>:<port>`
+
+## Conseils pour la production
+
+- Ne partagez pas le fichier `.env`.
+- Vérifiez la sécurité (CORS, validation des entrées).
+- Surveillez les logs et les erreurs.
+
+

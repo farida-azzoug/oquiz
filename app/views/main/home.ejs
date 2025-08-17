@@ -1,5 +1,15 @@
 <%- include('../partials/header.ejs') %>
 <!-- Welcome -->
+ <h1>Liste des quiz</h1>
+
+<ul>
+  <% quizzes.forEach(quiz => { %>
+    <li>
+      <strong><%= quiz.name %></strong><br>
+      <em><%= quiz.description %></em>
+    </li>
+  <% }) %>
+</ul>
 <div class="text-center">
     <h2 class="h1 my-4">Bienvenue sur O'Quiz</h2>
     <p class="lead">

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: farida
+      POSTGRES_PASSWORD: noemyre
+      POSTGRES_DB: oquiz
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U farida"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_USER: farida
+      DB_PASSWORD: noemyre
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: oquiz
+    ports:
+      - "3000:3000"
+    command: ["node", "index.js"]
+    volumes:
+      - .:/app
+
+volumes:
+  db_data:

@@ -7,7 +7,7 @@ export class AppUserModel extends CoreModel {
     #firstname;
     #password;
 
-    // constructeur qui est appellé automatiquement au moment d'un new (c'est une simple fonction)
+    // j appelle le constructeur
     constructor(obj) {
         super(obj);
         this.#email = obj.email;
@@ -16,12 +16,12 @@ export class AppUserModel extends CoreModel {
         this.#password = obj.password;
     }
 
-    // du moment quej e fais object.email pour afficher, cette fonction est appelé automatiquement
+    // j appelle la fonction get email
     get email() {
         return this.#email;
     }
 
-    // du moment que je fais objet.email = ... cette fonction est appellé automatiquement
+
     set email(value) {
         // if email correct 
         this.#email = value;
@@ -51,9 +51,9 @@ export class AppUserModel extends CoreModel {
         this.#password = value;
     }
 
-    // il est possible de crée un getter qui ne reprend pas une propriété existante, souvent pour afficher le combiné de plusieurs propriétés
+
     get fullName() {
         return `${this.#firstname} ${this.#name}`;
     }
-    // je pourrais meme faire un get tutu si l'envie m'en venais (pas très pertinent)
+   
 }

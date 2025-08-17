@@ -2,7 +2,7 @@ import express from "express";
 import "dotenv/config";
 import { mainRouter } from "./app/routers/main.router.js";
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3001;
 
 // on set le moteur de template et son dossier
 app.set("view engine", "ejs");
